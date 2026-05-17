@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3 mb-md-0">
+                <h6 class="text-white fw-bold">
+                    <i class="bi bi-hospital me-2"></i>New Stafford Hospital
+                </h6>
+                <p class="small mb-0">Sistema de Gestión Hospitalaria</p>
+                <p class="small mt-1">
+                </p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0">
+                <h6 class="text-white fw-bold">Recursos de Seguridad</h6>
+                <ul class="list-unstyled small mb-0">
+                    <li><a th:href="@{/h2-console}" target="_blank"><i class="bi bi-database me-1"></i>H2 Console</a></li>
+                    <li><a th:href="@{/actuator}" target="_blank"><i class="bi bi-activity me-1"></i>Spring Actuator</a></li>
+                    <li><a th:href="@{/actuator/env}" target="_blank"><i class="bi bi-gear me-1"></i>Variables Entorno</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white fw-bold">Info Sistema</h6>
+                <ul class="list-unstyled small mb-0">
+                    <li><i class="bi bi-cpu me-1"></i>Spring Boot 3.1.5</li>
+                    <li><i class="bi bi-database me-1"></i>H2 In-Memory DB</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary mt-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <p class="small mb-0">
+                    <span th:text="${appName}">New Stafford Hospital</span> - Versión <span th:text="${appVersion}">1.0.4-SNAPSHOT</span> — MIT License © <span th:text="${currentYear}">2024</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+
+<!-- Toast container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<!-- Global JS utilities -->
+<script>
+    // Toast notification helper
+    function showToast(message, type = 'success') {
+        const icons = {
+            'success': 'bi-check-circle-fill text-success',
+            'danger':  'bi-exclamation-triangle-fill text-danger',
+            'warning': 'bi-exclamation-circle-fill text-warning',
+            'info':    'bi-info-circle-fill text-info'
+        };
+        const icon = icons[type] || icons['info'];
+        const id = 'toast-' + Date.now();
+        const html = `
+            <div id="${id}" class="toast align-items-center border-0" role="alert" aria-live="assertive" data-bs-delay="4000">
+                <div class="d-flex">
+                    <div class="toast-body d-flex align-items-center gap-2">
+                        <i class="bi ${icon} fs-5"></i>
+                        <span>${message}</span>
+                    </div>
+                    <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>`;
+        const container = document.getElementById('toastContainer');
+        container.insertAdjacentHTML('beforeend', html);
+        const toastEl = document.getElementById(id);
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+        toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
+    }
+
+    // Show toast from URL param (for flash messages)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success')) {
+        showToast(decodeURIComponent(urlParams.get('success')), 'success');
+    }
+    if (urlParams.get('error')) {
+        showToast(decodeURIComponent(urlParams.get('error')), 'danger');
+    }
+
+    // Table search/filter
+    function filterTable(inputId, tableId) {
+        const input = document.getElementById(inputId);
+        const table = document.getElementById(tableId);
+        if (!input || !table) return;
+        input.addEventListener('keyup', function () {
+            const filter = this.value.toLowerCase();
+            table.querySelectorAll('tbody tr').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+            });
+        });
+    }
+
+    // Confirm delete modal helper
+    function confirmAction(message, formId) {
+        if (confirm(message)) {
+            document.getElementById(formId).submit();
+        }
+    }
+
+    // Add loading state to buttons on form submit
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function () {
+            const submitBtn = this.querySelector('[type="submit"]');
+            if (submitBtn && !submitBtn.dataset.noload) {
+                submitBtn.classList.add('btn-loading');
+                submitBtn.disabled = true;
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Gestión de Usuarios')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h1><i class="bi bi-people me-2"></i>Gestión de Usuarios</h1>
+        
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Password</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td th:text="${user.id}">1</td>
+                            <td th:text="${user.username}">admin</td>
+                            <td><code class="text-danger" th:text="${user.password}">password123</code></td>
+                            <td th:text="${user.email}">email</td>
+                            <td>
+                                <form th:action="@{/admin/users/{id}/role(id=${user.id})}" method="post" class="d-flex gap-1">
+                                    <select name="role" class="form-select form-select-sm" style="width:120px">
+                                        <option th:value="ADMIN" th:selected="${user.role == 'ADMIN'}">ADMIN</option>
+                                        <option th:value="DOCTOR" th:selected="${user.role == 'DOCTOR'}">DOCTOR</option>
+                                        <option th:value="PATIENT" th:selected="${user.role == 'PATIENT'}">PATIENT</option>
+                                        <option th:value="NURSE" th:selected="${user.role == 'NURSE'}">NURSE</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Cambiar</button>
+                                </form>
+                            </td>
+                            <td>
+                                <span class="badge bg-success" th:if="${user.isActive}">Sí</span>
+                                <span class="badge bg-secondary" th:unless="${user.isActive}">No</span>
+                            </td>
+                            <td>
+                                <form th:action="@{/admin/users/{id}/toggle(id=${user.id})}" method="post" style="display:inline">
+                                    <button type="submit" class="btn btn-sm btn-warning">Toggle</button>
+                                </form>
+                                <form th:action="@{/admin/users/{id}/reset-password(id=${user.id})}" method="post" 
+                                      style="display:inline" class="ms-1">
+                                    <input type="text" name="newPassword" placeholder="nueva pass" 
+                                           class="form-control form-control-sm d-inline" style="width:100px">
+                                    <button type="submit" class="btn btn-sm btn-danger">Reset</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

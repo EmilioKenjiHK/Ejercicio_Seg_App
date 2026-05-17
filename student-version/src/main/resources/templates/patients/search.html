@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Búsqueda de Pacientes')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1><i class="bi bi-search me-2"></i>Búsqueda de Pacientes</h1>
+        </div>
+    </div>
+
+    <!-- Formulario de búsqueda -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form th:action="@{/patients/search}" method="get">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control form-control-lg"
+                           name="q"
+                           th:value="${searchTerm}"
+                           placeholder="Buscar por nombre o apellido..."
+                           autofocus>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-search me-1"></i>Buscar
+                    </button>
+                </div>                
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${searchTerm != null and !#strings.isEmpty(searchTerm)}" class="mb-3">
+        <h5>Resultados para: <span class="text-primary" th:utext="${searchTerm}">término</span></h5>
+        <small class="text-danger">
+            <i class="bi bi-bug me-1"></i>
+        </small>
+    </div>
+
+    <!-- Resultados -->
+    <div th:if="${patients != null and !patients.isEmpty()}">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-people me-2"></i>
+                Pacientes encontrados: <strong th:text="${#lists.size(patients)}">0</strong>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>SSN</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="patient : ${patients}">
+                        <td th:text="${patient.id}"></td>
+                        <td th:text="${patient.firstName}"></td>
+                        <td th:text="${patient.lastName}"></td>
+                        <td><code th:text="${patient.ssn}" class="text-danger"></code></td>
+                        <td th:text="${patient.email}"></td>
+                        <td>
+                            <a th:href="@{/patients/{id}(id=${patient.id})}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye"></i> Ver
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${patients != null and patients.isEmpty() and searchTerm != null and !#strings.isEmpty(searchTerm)}"
+         class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        No se encontraron pacientes con el término: <strong th:utext="${searchTerm}">término</strong>
+    </div>
+
+    <div th:if="${searchTerm == null or #strings.isEmpty(searchTerm)}" class="text-center py-5 text-muted">
+        <i class="bi bi-search display-1"></i>
+        <p class="mt-3">Introduce un término de búsqueda para comenzar.</p>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

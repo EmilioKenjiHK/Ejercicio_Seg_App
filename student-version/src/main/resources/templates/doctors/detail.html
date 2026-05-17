@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Detalle Doctor')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <a th:href="@{/doctors}" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Volver
+            </a>
+        </div>
+    </div>
+
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+    </div>
+
+    <div class="card" th:if="${doctor}">
+        <div class="card-header">
+            <h3 th:text="${'Dr. ' + doctor.firstName + ' ' + doctor.lastName}">Dr. Nombre</h3>
+            <span class="badge bg-primary" th:text="${doctor.specialization}">Especialidad</span>
+            <span class="badge bg-success ms-1" th:if="${doctor.isActive}">Activo</span>
+            <span class="badge bg-danger ms-1" th:unless="${doctor.isActive}">Inactivo</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Información Personal</h5>
+                    <table class="table table-sm">
+                        <tr><th>Email:</th><td th:text="${doctor.email}"></td></tr>
+                        <tr><th>Teléfono:</th><td th:text="${doctor.phone}"></td></tr>
+                        <tr><th>Dirección:</th><td th:text="${doctor.address}"></td></tr>
+                        <tr><th>Departamento:</th><td th:text="${doctor.department}"></td></tr>
+                        <tr><th>Años de experiencia:</th><td th:text="${doctor.yearsExperience}"></td></tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <h5>Datos Profesionales <span class="badge bg-danger">DATOS SENSIBLES</span></h5>
+                    <table class="table table-sm">
+                        <tr>
+                            <th>Número de Licencia:</th>
+                            <td><code th:text="${doctor.licenseNumber}"></code></td>
+                        </tr>
+                        <tr>
+                            <th>NPI Number:</th>
+                            <td><code th:text="${doctor.npiNumber}"></code></td>
+                        </tr>
+                        <tr>
+                            <th>Salario:</th>
+                            <td class="text-danger fw-bold" th:text="${'$' + doctor.salary}"></td>
+                        </tr>
+                        <tr>
+                            <th>Educación:</th>
+                            <td th:text="${doctor.education}"></td>
+                        </tr>
+                        <tr>
+                            <th>Certificaciones:</th>
+                            <td th:text="${doctor.certifications}"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

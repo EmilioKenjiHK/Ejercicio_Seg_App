@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Doctores')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4 mb-5">
+
+    <!-- Page Header -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="bi bi-person-badge me-2 text-success"></i>Listado de Médicos</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/dashboard}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Médicos</li>
+                </ol>
+            </nav>
+        </div>
+        <a th:href="@{/doctors/new}" class="btn btn-primary btn-sm">
+            <i class="bi bi-person-plus me-1"></i>Nuevo Médico
+        </a>
+    </div>
+
+
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i><span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Search -->
+    <div class="card mb-4">
+        <div class="card-body py-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="doctorSearch"
+                               placeholder="Filtrar por nombre, especialidad, email...">
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="text-muted small">
+                        <i class="bi bi-person-badge me-1"></i>
+                        <span th:text="${#lists.size(doctors)}">0</span> médicos registrados
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctors Cards (mobile-friendly) -->
+    <div class="d-none d-md-block">
+        <!-- Desktop table -->
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="doctorsTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">Médico</th>
+                                <th>Especialización</th>
+                                <th>Licencia</th>
+                                <th>NPI</th>
+                                <th>Salario</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="doctor : ${doctors}">
+                                <td class="ps-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center"
+                                             style="width:34px;height:34px;min-width:34px">
+                                            <i class="bi bi-person-badge text-success"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold"
+                                                 th:text="'Dr. ' + ${doctor.firstName + ' ' + doctor.lastName}">Dr. Smith</div>
+                                            <div class="text-muted small" th:text="${doctor.department}">Dept.</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success-subtle text-success"
+                                          th:text="${doctor.specialization}">Cardiología</span>
+                                </td>
+                                <td><code class="detail-sensitive" th:text="${doctor.licenseNumber}">LIC-12345</code></td>
+                                <td><code class="detail-sensitive" th:text="${doctor.npiNumber}">NPI-98765</code></td>
+                                <td class="fw-semibold text-danger"
+                                    th:text="${'$' + #numbers.formatDecimal(doctor.salary, 0, 'COMMA', 0, 'POINT')}">$120,000</td>
+                                <td class="small" th:text="${doctor.email}">doctor@hospital.com</td>
+                                <td class="small" th:text="${doctor.phone}">555-0000</td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm">
+                                        <a th:href="@{/doctors/{id}(id=${doctor.id})}"
+                                           class="btn btn-outline-primary" title="Ver detalle">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a th:href="@{/doctors/{id}/edit(id=${doctor.id})}"
+                                           class="btn btn-outline-secondary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div th:if="${#lists.isEmpty(doctors)}" class="text-center py-5">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="text-muted mt-3">No se encontraron médicos</p>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent">
+                <small class="text-muted">
+                    <span th:text="${#lists.size(doctors)}">0</span> médicos
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="d-md-none">
+        <div th:each="doctor : ${doctors}" class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="mb-1 fw-bold"
+                            th:text="'Dr. ' + ${doctor.firstName + ' ' + doctor.lastName}">Dr. Smith</h6>
+                        <span class="badge bg-success-subtle text-success small"
+                              th:text="${doctor.specialization}">Especialidad</span>
+                    </div>
+                    <a th:href="@{/doctors/{id}(id=${doctor.id})}" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                </div>
+                <hr class="my-2">
+                <div class="row g-1 small">
+                    <div class="col-6">
+                        <span class="text-muted">Licencia:</span>
+                        <code th:text="${doctor.licenseNumber}">LIC</code>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Salario:</span>
+                        <span class="text-danger fw-bold" th:text="${'$' + doctor.salary}">$0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script>
+    const searchInput = document.getElementById('doctorSearch');
+    const tableRows = document.querySelectorAll('#doctorsTable tbody tr');
+    searchInput && searchInput.addEventListener('keyup', function () {
+        const term = this.value.toLowerCase();
+        tableRows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+        });
+    });
+</script>
+</body>
+</html>

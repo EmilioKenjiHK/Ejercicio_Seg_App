@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Pacientes')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4 mb-5">
+
+    <!-- Page Header -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="bi bi-people me-2 text-primary"></i>Listado de Pacientes</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/dashboard}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Pacientes</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:href="@{/patients/search}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-search me-1"></i>Búsqueda Avanzada
+            </a>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#newPatientModal">
+                <i class="bi bi-person-plus me-1"></i>Nuevo Paciente
+            </button>
+        </div>
+    </div>
+
+
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i><span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i><span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="card mb-4">
+        <div class="card-body py-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="tableSearch"
+                               placeholder="Filtrar por nombre, email, SSN..."
+                               autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <form th:action="@{/patients/search}" method="get" class="d-flex gap-2">
+                        <input type="text" class="form-control" name="q"
+                               placeholder="Buscar pacientes..."
+                               th:value="${searchTerm}">
+                        <button class="btn btn-outline-primary" type="submit">
+                            <i class="bi bi-search me-1"></i>Buscar
+                        </button>
+                    </form>
+                </div>
+                <div class="col-md-3 text-end">
+                    <span class="text-muted small">
+                        <i class="bi bi-people me-1"></i>
+                        <span th:text="${#lists.size(patients)}">0</span> pacientes
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patients Table -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="patientsTable">
+                    <thead>
+                        <tr>
+                            <th class="ps-3 sortable-header" onclick="sortTable(0)">
+                                ID <i class="bi bi-arrow-down-up sort-icon"></i>
+                            </th>
+                            <th class="sortable-header" onclick="sortTable(1)">
+                                Nombre <i class="bi bi-arrow-down-up sort-icon"></i>
+                            </th>
+                            <th>SSN</th>
+                            <th class="sortable-header" onclick="sortTable(3)">
+                                F. Nacimiento <i class="bi bi-arrow-down-up sort-icon"></i>
+                            </th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Médico Asignado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="patient : ${patients}">
+                            <td class="ps-3 text-muted small" th:text="${patient.id}">1</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center"
+                                         style="width:34px;height:34px;min-width:34px">
+                                        <i class="bi bi-person text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold" th:text="${patient.firstName + ' ' + patient.lastName}">John Doe</div>
+                                        <div class="text-muted small" th:text="${patient.address}">Dirección</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <code class="detail-sensitive" th:text="${patient.ssn}">123-45-6789</code>
+                            </td>
+                            <td th:text="${#temporals.format(patient.dateOfBirth, 'dd/MM/yyyy')}">01/01/1980</td>
+                            <td>
+                                <a th:href="'mailto:' + ${patient.email}" class="text-decoration-none small"
+                                   th:text="${patient.email}">email@example.com</a>
+                            </td>
+                            <td class="small" th:text="${patient.phone}">555-0000</td>
+                            <td>
+                                <span th:if="${patient.assignedDoctor}" class="badge bg-success-subtle text-success"
+                                      th:text="'Dr. ' + ${patient.assignedDoctor.lastName}">Dr. Smith</span>
+                                <span th:unless="${patient.assignedDoctor}" class="text-muted small">
+                                    <i class="bi bi-dash"></i> Sin asignar
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm">
+                                    <a th:href="@{/patients/{id}(id=${patient.id})}"
+                                       class="btn btn-outline-primary" title="Ver detalle">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a th:href="@{/medical-records?patientId={id}(id=${patient.id})}"
+                                       class="btn btn-outline-secondary" title="Historial médico">
+                                        <i class="bi bi-file-medical"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty state -->
+            <div th:if="${#lists.isEmpty(patients)}" class="text-center py-5">
+                <i class="bi bi-inbox display-1 text-muted"></i>
+                <p class="text-muted mt-3 mb-1">No se encontraron pacientes</p>
+                <p class="text-muted small">Intenta cambiar los filtros de búsqueda</p>
+            </div>
+        </div>
+
+        <!-- Table footer with pagination info -->
+        <div class="card-footer bg-transparent">
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">
+                    Mostrando <span th:text="${#lists.size(patients)}">0</span> registros
+                </small>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item disabled"><a class="page-link" href="#">Siguiente</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Patient Modal -->
+<div class="modal fade" id="newPatientModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>Nuevo Paciente</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Funcionalidad demo:</strong> El formulario de creación redirige a la vista de búsqueda.
+                </div>
+                <p class="text-muted">Para registrar nuevos pacientes, utilice el panel de administración o la consola H2.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <a th:href="@{/h2-console}" target="_blank" class="btn btn-primary">
+                    <i class="bi bi-database me-1"></i>Abrir H2 Console
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script>
+    // Live filter
+    const searchInput = document.getElementById('tableSearch');
+    const tableRows = document.querySelectorAll('#patientsTable tbody tr');
+    searchInput && searchInput.addEventListener('keyup', function () {
+        const term = this.value.toLowerCase();
+        tableRows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+        });
+    });
+
+    // Table sort
+    function sortTable(colIndex) {
+        const table = document.getElementById('patientsTable');
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const asc = table.dataset.sortCol !== String(colIndex) || table.dataset.sortDir === 'desc';
+        rows.sort((a, b) => {
+            const aVal = a.cells[colIndex]?.textContent.trim() || '';
+            const bVal = b.cells[colIndex]?.textContent.trim() || '';
+            return asc ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+        });
+        rows.forEach(r => tbody.appendChild(r));
+        table.dataset.sortCol = colIndex;
+        table.dataset.sortDir = asc ? 'asc' : 'desc';
+    }
+</script>
+</body>
+</html>

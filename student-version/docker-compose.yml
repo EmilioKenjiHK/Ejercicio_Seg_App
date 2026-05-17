@@ -1,0 +1,75 @@
+##############################################################################
+# docker-compose.yml — New Stafford Hospital Vulnerable App
+# ⚠️  APLICACIÓN DELIBERADAMENTE VULNERABLE — SOLO USO EDUCATIVO
+# NO EXPONER A INTERNET. Usar únicamente en redes aisladas/locales.
+##############################################################################
+
+version: "3.8"
+
+services:
+  # ─── Main Application ────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stafford-hospital
+    image: stafford-hospital:vulnerable
+    ports:
+      - "8080:8080"
+    environment:
+      # ⚠️ VULNERABLE: credenciales expuestas en variables de entorno
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:stafforddb;DB_CLOSE_DELAY=-1;MODE=MySQL
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=
+      - SPRING_H2_CONSOLE_ENABLED=true
+      - SPRING_H2_CONSOLE_SETTINGS_WEB_ALLOW_OTHERS=true
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=*
+      - MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS=always
+      - SERVER_PORT=8080
+      # ⚠️ VULNERABLE: Debug logging expone información sensible
+      - LOGGING_LEVEL_COM_HOSPITAL=DEBUG
+      - LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY=DEBUG
+      # ⚠️ VULNERABLE: Secret key débil
+      - APP_SECRET_KEY=vuln-secret-key-not-for-production
+      # ⚠️ VULNERABLE: API keys de terceros expuestas
+      - THIRD_PARTY_API_KEY=sk-vuln-api-key-123456
+      - DB_ADMIN_PASSWORD=admin123
+    volumes:
+      - app-logs:/app/logs
+    networks:
+      - hospital-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    labels:
+      - "edu.vulnerable=true"
+      - "edu.purpose=security-training"
+
+  # ─── OPTIONAL: Attacker tools container ──────────────────────────────────
+  # Descomenta para incluir herramientas de ataque (sqlmap, nikto, etc.)
+  # attacker:
+  #   image: kalilinux/kali-rolling
+  #   container_name: stafford-attacker
+  #   networks:
+  #     - hospital-net
+  #   depends_on:
+  #     - app
+  #   command: sleep infinity
+  #   profiles:
+  #     - tools
+
+networks:
+  hospital-net:
+    driver: bridge
+    # ⚠️ Red aislada del host para contener el entorno vulnerable
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+volumes:
+  app-logs:
+    driver: local

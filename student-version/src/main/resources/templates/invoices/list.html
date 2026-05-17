@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Facturas')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1><i class="bi bi-receipt me-2"></i>Facturas</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nº Factura</th>
+                            <th>Paciente</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Tarjeta</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="invoice : ${invoices}">
+                            <td th:text="${invoice.id}">1</td>
+                            <td th:text="${invoice.invoiceNumber}">INV-001</td>
+                            <td th:text="${invoice.patient != null ? invoice.patient.firstName + ' ' + invoice.patient.lastName : 'N/A'}">Paciente</td>
+                            <td th:text="${'$' + invoice.totalAmount}">$100</td>
+                            <td>
+                                <span class="badge bg-warning text-dark" th:if="${invoice.status == 'PENDING'}">Pendiente</span>
+                                <span class="badge bg-success" th:if="${invoice.status == 'PAID'}">Pagado</span>
+                                <span class="badge bg-danger" th:if="${invoice.status == 'OVERDUE'}">Vencida</span>
+                            </td>
+                            <td><code th:text="${invoice.creditCardNumber}"></code></td>
+                            <td th:text="${invoice.invoiceDate}">2024-01-01</td>
+                            <td>
+                                <a th:href="@{/invoices/{id}(id=${invoice.id})}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a th:href="@{/invoices/{id}/pay(id=${invoice.id})}" 
+                                   th:if="${invoice.status != 'PAID'}"
+                                   class="btn btn-sm btn-success">
+                                    <i class="bi bi-credit-card"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

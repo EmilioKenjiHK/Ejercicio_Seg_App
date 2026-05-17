@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </h1>
+        </div>
+    </div>
+
+    <!-- Bienvenida -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>
+                Bienvenido, <strong sec:authentication="name">Usuario</strong> 
+                | Rol: <span class="badge bg-primary" sec:authentication="principal.authorities">ROLE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas rápidas -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Pacientes</h6>
+                            <h2 class="mb-0">12</h2>
+                        </div>
+                        <i class="bi bi-people display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Médicos</h6>
+                            <h2 class="mb-0">8</h2>
+                        </div>
+                        <i class="bi bi-person-badge display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Citas Hoy</h6>
+                            <h2 class="mb-0">15</h2>
+                        </div>
+                        <i class="bi bi-calendar3 display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-0">Facturas Pendientes</h6>
+                            <h2 class="mb-0">4</h2>
+                        </div>
+                        <i class="bi bi-receipt display-4 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acceso rápido -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <i class="bi bi-lightning me-2"></i>Acceso Rápido
+                </div>
+                <div class="list-group list-group-flush">
+                    <a th:href="@{/patients}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i>Ver Pacientes
+                    </a>
+                    <a th:href="@{/appointments}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-calendar-plus me-2"></i>Nueva Cita
+                    </a>
+                    <a th:href="@{/medical-records}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-medical me-2"></i>Historiales Médicos
+                    </a>
+                    <a th:href="@{/invoices}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-receipt me-2"></i>Gestionar Facturas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card border-primary mb-3">
+                <div class="card-header bg-primary text-white">
+                    <i class="bi bi-link me-2"></i>Enlaces Directos
+                </div>
+                <div class="list-group list-group-flush">
+                    <a th:href="@{/patients/search}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-search me-2"></i>Búsqueda de Pacientes
+                    </a>
+                    <a th:href="@{/medical-records/1}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-medical me-2"></i>Ver Registro Médico
+                    </a>
+                    <a th:href="@{/invoices/1}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-receipt me-2"></i>Ver Factura
+                    </a>
+                    <a th:href="@{/admin/dashboard}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-speedometer2 me-2"></i>Panel de Administración
+                    </a>
+                    <a th:href="@{/admin/users}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i>Gestión de Usuarios
+                    </a>
+                </div>
+            </div>
+            <div class="card border-secondary">
+                <div class="card-header bg-secondary text-white">
+                    <i class="bi bi-tools me-2"></i>Herramientas del Sistema
+                </div>
+                <div class="list-group list-group-flush">
+                    <a th:href="@{/h2-console}" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="bi bi-database me-2"></i>Consola de Base de Datos
+                    </a>
+                    <a th:href="@{/actuator}" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="bi bi-activity me-2"></i>Monitor del Sistema
+                    </a>
+                    <a th:href="@{/actuator/env}" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="bi bi-gear me-2"></i>Configuración del Entorno
+                    </a>
+                    <a th:href="@{/actuator/heapdump}" target="_blank" class="list-group-item list-group-item-action">
+                        <i class="bi bi-download me-2"></i>Diagnóstico del Sistema
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información del sistema -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-info-circle me-2"></i>Información del Sistema
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Aplicación:</strong> New Stafford Hospital</p>
+                            <p class="mb-1"><strong>Versión:</strong> <span th:text="${appVersion}">1.0.4-SNAPSHOT</span></p>
+                            <p class="mb-1"><strong>Puerto:</strong> 8080</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Spring Boot:</strong> 3.1.5</p>
+                            <p class="mb-1"><strong>Base de datos:</strong> H2 (en memoria)</p>
+                            <p class="mb-1"><strong>Logging:</strong> DEBUG</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header :: head('Mi Perfil')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="bi bi-person-lines-fill me-2"></i>Mi Perfil
+            </h1>
+        </div>
+    </div>
+
+    <!-- Cabecera con nombre y rol -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <span th:text="${user.fullName ?: user.username}">Nombre</span>
+                        <span class="badge bg-light text-dark ms-2" th:text="${user.role}">ROL</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>Usuario:</strong> <span th:text="${user.username}">username</span></p>
+                    <p class="mb-1"><strong>Email:</strong> <span th:text="${user.email}">email</span></p>
+                    <p class="mb-1"><strong>Teléfono:</strong> <span th:text="${user.phone}">phone</span></p>
+                    <p class="mb-1"><strong>Rol:</strong> <span class="badge bg-primary" th:text="${user.role}">role</span></p>
+                    <p class="mb-1"><strong>Último login:</strong> 
+                        <span th:if="${user.lastLogin}" th:text="${#temporals.format(user.lastLogin, 'dd/MM/yyyy HH:mm')}">fecha</span>
+                        <span th:unless="${user.lastLogin}">Nunca</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección Información personal (User) -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-vcard me-2"></i>Información personal</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Nombre completo:</strong> <span th:text="${user.fullName}">-</span></p>
+                            <p class="mb-2"><strong>Email:</strong> <span th:text="${user.email}">-</span></p>
+                            <p class="mb-2"><strong>Teléfono:</strong> <span th:text="${user.phone}">-</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Usuario:</strong> <span th:text="${user.username}">-</span></p>
+                            <p class="mb-2"><strong>Rol:</strong> <span class="badge bg-primary" th:text="${user.role}">-</span></p>
+                            <p class="mb-2"><strong>Fecha creación:</strong> 
+                                <span th:if="${user.createdAt}" th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm')}">fecha</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Condicional: PACIENTE -->
+    <div class="row mb-4" th:if="${patient != null}">
+        <div class="col-12">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-heart-pulse me-2"></i>Datos médicos</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Nombre completo:</strong> 
+                                <span th:text="${patient.firstName + ' ' + patient.lastName}">-</span>
+                            </p>
+                            <p class="mb-2"><strong>Fecha nacimiento:</strong> 
+                                <span th:if="${patient.dateOfBirth}" th:text="${#temporals.format(patient.dateOfBirth, 'dd/MM/yyyy')}">-</span>
+                            </p>
+                            <p class="mb-2"><strong>Género:</strong> <span th:text="${patient.gender}">-</span></p>
+                            <p class="mb-2"><strong>Tipo sangre:</strong> <span th:text="${patient.bloodType}">-</span></p>
+                            <p class="mb-2"><strong>Alergias:</strong> <span th:text="${patient.allergies}">-</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Contacto emergencia:</strong> 
+                                <span th:text="${patient.emergencyContactName}">-</span> - 
+                                <span th:text="${patient.emergencyContactPhone}">-</span>
+                            </p>
+                            <p class="mb-2"><strong>SSN:</strong> <span th:text="${patient.ssn}">-</span></p>
+                            <p class="mb-2"><strong>Proveedor seguro:</strong> <span th:text="${patient.insuranceProvider}">-</span></p>
+                            <p class="mb-2"><strong>Póliza:</strong> <span th:text="${patient.insurancePolicyNumber}">-</span></p>
+                            <p class="mb-2"><strong>Tarjeta crédito:</strong> <span th:text="${patient.creditCardNumber}">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Condicional: DOCTOR -->
+    <div class="row mb-4" th:if="${doctor != null}">
+        <div class="col-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-briefcase me-2"></i>Datos profesionales</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Especialización:</strong> <span th:text="${doctor.specialization}">-</span></p>
+                            <p class="mb-2"><strong>Número licencia:</strong> <span th:text="${doctor.licenseNumber}">-</span></p>
+                            <p class="mb-2"><strong>Departamento:</strong> <span th:text="${doctor.department}">-</span></p>
+                            <p class="mb-2"><strong>Años experiencia:</strong> <span th:text="${doctor.yearsExperience}">-</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>NPI:</strong> <span th:text="${doctor.npiNumber}">-</span></p>
+                            <p class="mb-2"><strong>Educación:</strong> <span th:text="${doctor.education}">-</span></p>
+                            <p class="mb-2"><strong>Certificaciones:</strong> <span th:text="${doctor.certifications}">-</span></p>
+                            <p class="mb-2"><strong>Estado:</strong> 
+                                <span class="badge" th:classappend="${doctor.isActive} ? 'bg-success' : 'bg-danger'" 
+                                      th:text="${doctor.isActive} ? 'Activo' : 'Inactivo'">Estado</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Editar (placeholder) -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <button class="btn btn-outline-primary" disabled>
+                <i class="bi bi-pencil me-1"></i>Editar perfil (próximamente)
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

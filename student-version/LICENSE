@@ -1,0 +1,145 @@
+LICENCIA DE USO RESTRINGIDO CON AUTORIZACIÓN EXPRESA DEL AUTOR
+Versión 1.0.6
+
+Copyright (c) 2026 Miguel E. De Vega M.
+Todos los derechos reservados.
+
+1. DEFINICIONES
+
+A efectos de esta Licencia:
+
+a) “Software” significa el programa denominado New Stafford Hospital Vulnerable, incluyendo su código objeto, código fuente, documentación, materiales asociados, actualizaciones y cualquier copia autorizada.
+
+b) “Autor” significa Miguel E. De Vega M.
+
+c) “Uso Autorizado” significa exclusivamente el siguiente uso específico:
+   Uso en la asignatura de "Seguridad en Aplicaciones"
+   Ejemplos:
+   - uso interno en una única empresa para la práctica final;
+   - evaluación técnica no comercial;
+   - ejecución en un solo servidor para un proyecto determinado;
+   - uso académico interno por una institución concreta.
+
+d) “Usuario” significa toda persona física o jurídica que acceda, instale, ejecute o utilice el Software.
+
+2. ACEPTACIÓN DE LA LICENCIA
+
+El uso, instalación, copia, acceso o ejecución del Software implica la aceptación íntegra de esta Licencia. Si el Usuario no acepta sus términos, no podrá usar, copiar, distribuir ni explotar el Software de ninguna forma.
+
+3. CONCESIÓN LIMITADA DE LICENCIA
+
+Sujeto al cumplimiento íntegro de esta Licencia, el Autor concede al Usuario una licencia:
+
+- limitada;
+- revocable;
+- no exclusiva;
+- intransferible;
+- no sublicenciable;
+
+únicamente para realizar el Uso Autorizado definido en la cláusula 1.c.
+
+Ningún otro derecho se concede de forma expresa o implícita.
+
+4. USOS PROHIBIDOS
+
+Quedan expresamente prohibidos, salvo autorización previa, expresa y por escrito del Autor:
+
+a) cualquier uso distinto del Uso Autorizado;
+b) la explotación comercial del Software;
+c) la venta, reventa, alquiler, arrendamiento, cesión o sublicencia del Software;
+d) la distribución, publicación o puesta a disposición de terceros del Software;
+e) la modificación, adaptación, traducción o creación de obras derivadas;
+f) la ingeniería inversa, descompilación o desensamblado, salvo en la medida en que una norma imperativa aplicable lo permita expresamente;
+g) la eliminación o alteración de avisos de copyright, marcas, licencias o atribución;
+h) el uso del Software para prestar servicios a terceros;
+i) el uso del Software en más equipos, usuarios, servidores o entornos de los expresamente autorizados por el Autor;
+j) cualquier uso automatizado, masivo o integrado en otros sistemas que no haya sido autorizado por escrito.
+
+5. AUTORIZACIONES ADICIONALES
+
+Cualquier uso no comprendido de forma literal y estricta dentro del Uso Autorizado requerirá autorización previa, expresa y por escrito del Autor.
+
+El Autor podrá conceder, denegar o condicionar dicha autorización a su sola discreción.
+
+6. PROPIEDAD INTELECTUAL
+
+El Software se licencia, no se vende.
+
+Todos los derechos, títulos e intereses sobre el Software, incluyendo derechos de autor, secretos empresariales, know-how, marcas, documentación, estructura, organización y código, pertenecen exclusivamente al Autor.
+
+Esta Licencia no transfiere al Usuario ningún derecho de propiedad intelectual, salvo el derecho limitado de uso expresamente concedido en la cláusula 3.
+
+7. COPIAS
+
+El Usuario únicamente podrá realizar 1 copia de seguridad del Software, siempre que:
+
+a) sean estrictamente necesarias para el Uso Autorizado; y
+b) conserven intactos todos los avisos legales y de propiedad.
+
+8. DURACIÓN Y TERMINACIÓN
+
+Esta Licencia estará vigente desde el primer uso del Software y permanecerá en vigor hasta que:
+
+a) el Autor la revoque;
+b) el Usuario incumpla cualquiera de sus términos; o
+c) finalice el período autorizado, si se hubiera pactado uno.
+
+La Licencia terminará automáticamente y sin necesidad de requerimiento previo en caso de incumplimiento.
+
+Tras la terminación, el Usuario deberá cesar inmediatamente todo uso del Software y destruir o devolver todas las copias que obren en su poder o bajo su control, salvo obligación legal de conservación.
+
+9. RESERVA DE DERECHOS
+
+Todos los derechos no concedidos expresamente en esta Licencia quedan reservados al Autor.
+
+10. GARANTÍAS Y RESPONSABILIDAD
+
+El Software se proporciona “tal cual” y “según disponibilidad”, sin garantías de ningún tipo, expresas o implícitas, incluyendo, entre otras, garantías de comerciabilidad, idoneidad para un fin particular, ausencia de infracción, disponibilidad, continuidad o exactitud.
+
+En la máxima medida permitida por la ley aplicable, el Autor no será responsable por daños directos, indirectos, incidentales, especiales, punitivos o consecuenciales, ni por pérdida de datos, ingresos, beneficios, negocio o reputación derivada del uso o imposibilidad de uso del Software.
+
+11. CUMPLIMIENTO LEGAL
+
+El Usuario será el único responsable de cumplir todas las leyes y regulaciones aplicables al uso del Software.
+
+12. LEY APLICABLE Y JURISDICCIÓN
+
+Esta Licencia se regirá por las leyes de España.
+
+Para cualquier controversia derivada de esta Licencia, las partes se someten a los juzgados y tribunales de España, con renuncia expresa a cualquier otro fuero que pudiera corresponderles, salvo norma imperativa en contrario.
+
+13. CONTACTO PARA AUTORIZACIONES
+
+Las solicitudes de autorización para usos no permitidos deberán dirigirse a:
+
+Miguel E. De Vega M.
+medevega@comillas.edu
+
+14. TEXTO DE CIERRE
+
+EL USO DEL SOFTWARE FUERA DEL USO AUTORIZADO QUEDA ESTRICTAMENTE PROHIBIDO SIN PERMISO PREVIO, EXPRESO Y POR ESCRITO DEL AUTOR.
+
+===============================================================================
+
+ADVERTENCIA DE SEGURIDAD IMPORTANTE:
+
+Este software contiene vulnerabilidades de seguridad intencionales diseñadas
+exclusivamente para fines educativos y de investigación en seguridad informática.
+
+NUNCA debe ser utilizado en:
+- Entornos de producción
+- Sistemas accesibles desde Internet
+- Cualquier entorno donde la seguridad sea un requisito
+
+El uso de este software es bajo su propio riesgo. Los autores no se hacen
+responsables por cualquier daño, pérdida o consecuencia derivada del uso
+incorrecto de este software.
+
+Este software debe utilizarse únicamente en:
+- Entornos de laboratorio controlados y aislados
+- Cursos y capacitaciones de seguridad informática
+- Investigación académica con supervisión adecuada
+
+Por favor, utilice este software de manera responsable y ética.
+
+Esta aplicación 

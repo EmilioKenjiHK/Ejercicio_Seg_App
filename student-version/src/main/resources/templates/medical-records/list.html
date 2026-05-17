@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Historiales Médicos')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1><i class="bi bi-file-medical me-2"></i>Historiales Médicos</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a th:href="@{/medical-records/new}" class="btn btn-primary">
+                <i class="bi bi-plus me-2"></i>Nuevo Registro
+            </a>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <form th:action="@{/medical-records}" method="get" class="row g-2">
+                <div class="col-md-4">
+                    <select name="patientId" class="form-select">
+                        <option value="">Todos los pacientes</option>
+                        <option th:each="p : ${patients}" th:value="${p.id}"
+                                th:text="${p.firstName + ' ' + p.lastName + ' (ID: ' + p.id + ')'}">
+                        </option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-outline-primary w-100">Filtrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Paciente</th>
+                            <th>Doctor</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Diagnóstico</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="record : ${records}">
+                            <td th:text="${record.id}">1</td>
+                            <td th:text="${record.patient != null ? record.patient.firstName + ' ' + record.patient.lastName : 'N/A'}">Paciente</td>
+                            <td th:text="${record.doctor != null ? 'Dr. ' + record.doctor.firstName + ' ' + record.doctor.lastName : 'N/A'}">Doctor</td>
+                            <td th:text="${record.recordDate}">2024-01-01</td>
+                            <td th:text="${record.recordType}">DIAGNOSIS</td>
+                            <td><small th:text="${record.diagnosis}"></small></td>
+                            <td>
+                                <a th:href="@{/medical-records/{id}(id=${record.id})}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${#lists.isEmpty(records)}" class="text-center py-5">
+                <i class="bi bi-file-x display-1 text-muted"></i>
+                <p class="text-muted mt-3">No hay registros médicos</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

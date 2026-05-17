@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  new-stafford-hospital:
+    image: 192.168.2.144:5000/new-stafford-hospital-student:latest
+    container_name: new-stafford-hospital
+    ports:
+      - "5002:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:testdb
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=
+      - SPRING_H2_CONSOLE_ENABLED=true
+      - SPRING_JPA_SHOW_SQL=false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

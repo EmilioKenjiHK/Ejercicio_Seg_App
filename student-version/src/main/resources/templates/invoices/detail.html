@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Detalle Factura')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <a th:href="@{/invoices}" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Volver
+            </a>
+        </div>
+    </div>
+
+    <div class="card" th:if="${invoice}">
+        <div class="card-header">
+            <h4>Factura <span th:text="${invoice.invoiceNumber}">INV-001</span></h4>
+            <span class="badge bg-warning text-dark" th:if="${invoice.status == 'PENDING'}">Pendiente</span>
+            <span class="badge bg-success" th:if="${invoice.status == 'PAID'}">Pagado</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Información de Factura</h6>
+                    <p><strong>Paciente:</strong> <span th:text="${invoice.patient != null ? invoice.patient.firstName + ' ' + invoice.patient.lastName : 'N/A'}"></span></p>
+                    <p><strong>Fecha Emisión:</strong> <span th:text="${invoice.invoiceDate}"></span></p>
+                    <p><strong>Fecha Vencimiento:</strong> <span th:text="${invoice.dueDate}"></span></p>
+                    <p><strong>Servicios:</strong> <span th:text="${invoice.servicesRendered}"></span></p>
+                    <hr>
+                    <p><strong>Subtotal:</strong> $<span th:text="${invoice.totalAmount}"></span></p>
+                    <p><strong>Descuento:</strong> $<span th:text="${invoice.discountAmount}"></span></p>
+                    <p><strong>Impuesto:</strong> $<span th:text="${invoice.taxAmount}"></span></p>
+                    <p class="fw-bold"><strong>TOTAL:</strong> $<span th:text="${invoice.totalAmount}"></span></p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-danger">Datos de Pago </h6>
+                    <p><strong>Método:</strong> </p>
+                    <p><strong>Número Tarjeta:</strong> 
+                        <code th:text="${invoice.creditCardNumber}"></code>
+                        <span class="badge bg-danger ms-1">PCI DSS Violation</span>
+                    </p>
+                    <p><strong>Titular:</strong> <span th:text="${invoice.creditCardHolder}"></span></p>
+                    <p><strong>Cuenta Bancaria:</strong> <code th:text="${invoice.bankAccountNumber}"></code></p>
+                    <p><strong>Routing Number:</strong> <code th:text="${invoice.routingNumber}"></code></p>
+                    <p><strong>Pagado:</strong> $<span th:text="${invoice.amountPaid}"></span></p>
+                    <p><strong>Fecha Pago:</strong> <span th:text="${invoice.paidAt}"></span></p>
+                </div>
+            </div>
+            <div class="mt-3" th:if="${invoice.status != 'PAID'}">
+                <a th:href="@{/invoices/{id}/pay(id=${invoice.id})}" class="btn btn-success">
+                    <i class="bi bi-credit-card me-2"></i>Procesar Pago
+                </a>
+                <form th:action="@{/invoices/{id}/pay(id=${invoice.id})}" method="post" style="display:inline">
+                    <input type="hidden" name="skipVerification" value="true">
+                    <button type="submit" class="btn btn-warning ms-2">
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

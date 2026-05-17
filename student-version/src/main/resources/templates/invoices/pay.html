@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Pagar Factura')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>Complete los datos de pago para procesar la factura.
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="bi bi-credit-card me-2"></i>Pagar Factura 
+                        <span th:text="${invoice.invoiceNumber}">INV-001</span>
+                    </h4>
+                    <p class="mb-0">Total a pagar: <strong class="text-success" th:text="${'$' + invoice.totalAmount}">$100</strong></p>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/invoices/{id}/pay(id=${invoice.id})}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Método de Pago</label>
+                            <select name="paymentMethod" class="form-select">
+                                <option value="CREDIT_CARD">Tarjeta de Crédito</option>
+                                <option value="DEBIT_CARD">Tarjeta de Débito</option>
+                                <option value="BANK_TRANSFER">Transferencia Bancaria</option>
+                                <option value="CASH">Efectivo</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Número de Tarjeta</label>
+                            <input type="text" name="creditCardNumber" class="form-control" 
+                                   placeholder="1234-5678-9012-3456" maxlength="19">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Monto a Pagar</label>
+                            <input type="number" name="amountPaid" class="form-control" 
+                                   th:value="${invoice.totalAmount}" step="0.01">
+                        </div>
+
+                        <input type="hidden" name="skipVerification" value="false">
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>Confirmar Pago
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr>
+                    <div class="card border-secondary mt-3">
+                        <div class="card-body">
+                            <h6 class="text-secondary"><i class="bi bi-clock-history me-1"></i>Proceso Alternativo</h6>
+                            <form th:action="@{/invoices/{id}/pay(id=${invoice.id})}" method="post">
+                                <input type="hidden" name="skipVerification" value="true">
+                                <button type="submit" class="btn btn-outline-secondary w-100">
+                                    Marcar como pagado (sin procesar pago)
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

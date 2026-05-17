@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h1><i class="bi bi-speedometer2 me-2"></i>Panel de Administración</h1>
+    <p class="text-muted">Gestión centralizada del sistema hospitalario</p>
+
+    <!-- Stats Cards -->
+    <div class="row mt-4">
+        <div class="col-md-2">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body text-center">
+                    <h2 th:text="${totalUsers}">0</h2>
+                    <p class="mb-0"><i class="bi bi-people me-1"></i>Usuarios</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body text-center">
+                    <h2 th:text="${totalPatients}">0</h2>
+                    <p class="mb-0"><i class="bi bi-person-heart me-1"></i>Pacientes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body text-center">
+                    <h2 th:text="${totalDoctors}">0</h2>
+                    <p class="mb-0"><i class="bi bi-person-badge me-1"></i>Doctores</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body text-center">
+                    <h2 th:text="${totalAppointments}">0</h2>
+                    <p class="mb-0"><i class="bi bi-calendar me-1"></i>Citas</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body text-center">
+                    <h2 th:text="${totalRecords}">0</h2>
+                    <p class="mb-0"><i class="bi bi-file-medical me-1"></i>Registros</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-white bg-secondary mb-3">
+                <div class="card-body text-center">
+                    <h2 th:text="${totalInvoices}">0</h2>
+                    <p class="mb-0"><i class="bi bi-receipt me-1"></i>Facturas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Gestión del Sistema</div>
+                <div class="list-group list-group-flush">
+                    <a th:href="@{/admin/users}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i>Gestionar Usuarios                        
+                    </a>
+                    <a th:href="@{/patients}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-person-heart me-2"></i>Ver Pacientes
+                    </a>
+                    <a th:href="@{/doctors}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-person-badge me-2"></i>Ver Doctores
+                    </a>
+                    <a th:href="@{/medical-records}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-medical me-2"></i>Ver Historiales Médicos
+                    </a>
+                    <a th:href="@{/invoices}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-receipt me-2"></i>Ver Facturas
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-secondary">
+                <div class="card-header bg-secondary text-white">
+                    <i class="bi bi-info-circle me-2"></i>Información del Sistema
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Sistema operativo normalmente</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Todos los módulos activos</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Base de datos sincronizada</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Conectividad estable</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Backups programados</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Monitorización activa</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Logs de auditoría habilitados</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Actualizaciones automáticas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

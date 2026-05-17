@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Citas Médicas')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4 mb-5">
+
+    <!-- Page Header -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1><i class="bi bi-calendar-check me-2 text-warning"></i>Citas Médicas</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/dashboard}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Citas</li>
+                </ol>
+            </nav>
+        </div>
+        <a th:href="@{/appointments/book}" class="btn btn-primary btn-sm">
+            <i class="bi bi-calendar-plus me-1"></i>Nueva Cita
+        </a>
+    </div>
+
+
+
+    <!-- Flash messages -->
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i><span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i><span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card mb-4">
+        <div class="card-body py-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" id="aptSearch"
+                               placeholder="Filtrar por paciente, doctor, tipo...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="statusFilter">
+                        <option value="">— Estado —</option>
+                        <option value="SCHEDULED">Programada</option>
+                        <option value="COMPLETED">Completada</option>
+                        <option value="CANCELLED">Cancelada</option>
+                    </select>
+                </div>
+                <div class="col-md-4 text-end">
+                    <span class="text-muted small">
+                        <span th:text="${#lists.size(appointments)}">0</span> citas en total
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointments Table -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="aptTable">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">ID</th>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Notas</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="apt : ${appointments}" th:data-status="${apt.status}">
+                            <td class="ps-3 text-muted small" th:text="${apt.id}">1</td>
+                            <td>
+                                <span th:text="${apt.patient != null ? apt.patient.firstName + ' ' + apt.patient.lastName : 'N/A'}">
+                                    Paciente</span>
+                            </td>
+                            <td>
+                                <span th:text="${apt.doctor != null ? 'Dr. ' + apt.doctor.lastName : 'N/A'}">Doctor</span>
+                            </td>
+                            <td class="small" th:text="${apt.appointmentDate}">2024-01-01</td>
+                            <td>
+                                <span class="badge bg-secondary-subtle text-secondary"
+                                      th:text="${apt.appointmentType}">CONSULTATION</span>
+                            </td>
+                            <td>
+                                <span th:switch="${apt.status}">
+                                    <span th:case="'SCHEDULED'" class="badge bg-primary">
+                                        <i class="bi bi-clock me-1"></i>Programada
+                                    </span>
+                                    <span th:case="'COMPLETED'" class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Completada
+                                    </span>
+                                    <span th:case="'CANCELLED'" class="badge bg-danger">
+                                        <i class="bi bi-x-circle me-1"></i>Cancelada
+                                    </span>
+                                    <span th:case="*" class="badge bg-secondary" th:text="${apt.status}">Estado</span>
+                                </span>
+                            </td>
+                            <td>
+                                <small class="text-truncate d-inline-block" style="max-width:150px"
+                                       th:text="${apt.doctorNotes}" title="${apt.doctorNotes}">-</small>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm">
+                                    <a th:href="@{/appointments/{id}(id=${apt.id})}"
+                                       class="btn btn-outline-primary" title="Ver detalle">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger"
+                                            th:if="${apt.status == 'SCHEDULED'}"
+                                            th:data-apt-id="${apt.id}"
+                                            onclick="openCancelModal(this)"
+                                            title="Cancelar cita">
+                                        <i class="bi bi-x-circle"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${#lists.isEmpty(appointments)}" class="text-center py-5">
+                <i class="bi bi-calendar-x display-1 text-muted"></i>
+                <p class="text-muted mt-3 mb-1">No hay citas programadas</p>
+                <a th:href="@{/appointments/book}" class="btn btn-primary btn-sm mt-2">
+                    <i class="bi bi-calendar-plus me-1"></i>Reservar primera cita
+                </a>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent">
+            <small class="text-muted">
+                <span th:text="${#lists.size(appointments)}">0</span> registros —                
+            </small>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Confirmation Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title"><i class="bi bi-x-circle me-2"></i>Cancelar Cita</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas cancelar esta cita?</p>
+                <p class="text-muted small">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, mantener</button>
+                <form id="cancelForm" method="post">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-x-circle me-1"></i>Sí, cancelar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script>
+    // Search filter
+    const aptSearch = document.getElementById('aptSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const rows = document.querySelectorAll('#aptTable tbody tr');
+
+    function applyFilters() {
+        const term = aptSearch.value.toLowerCase();
+        const status = statusFilter.value;
+        rows.forEach(row => {
+            const matchText = !term || row.textContent.toLowerCase().includes(term);
+            const matchStatus = !status || row.dataset.status === status;
+            row.style.display = matchText && matchStatus ? '' : 'none';
+        });
+    }
+
+    aptSearch && aptSearch.addEventListener('keyup', applyFilters);
+    statusFilter && statusFilter.addEventListener('change', applyFilters);
+
+    // Cancel modal
+    function openCancelModal(btn) {
+        const aptId = btn.dataset.aptId;
+        document.getElementById('cancelForm').action = `/appointments/${aptId}/cancel`;
+        new bootstrap.Modal(document.getElementById('cancelModal')).show();
+    }
+</script>
+</body>
+</html>

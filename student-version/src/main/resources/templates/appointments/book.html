@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Reservar Cita')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <div class="row mb-3">
+        <div class="col">
+            <a th:href="@{/appointments}" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Volver
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="bi bi-calendar-plus me-2"></i>Reservar Nueva Cita</h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/appointments/book}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Paciente</label>
+                            <select name="patientId" class="form-select" required>
+                                <option value="">Seleccionar paciente...</option>
+                                <option th:each="p : ${patients}" 
+                                        th:value="${p.id}"
+                                        th:text="${p.firstName + ' ' + p.lastName + ' (ID: ' + p.id + ')'}">
+                                    Paciente
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Doctor</label>
+                            <select name="doctorId" class="form-select" required>
+                                <option value="">Seleccionar doctor...</option>
+                                <option th:each="d : ${doctors}" 
+                                        th:value="${d.id}"
+                                        th:text="${'Dr. ' + d.firstName + ' ' + d.lastName + ' - ' + d.specialization}">
+                                    Doctor
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Fecha y Hora</label>
+                            <input type="datetime-local" name="appointmentDate" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Cita</label>
+                            <select name="appointmentType" class="form-select">
+                                <option value="CONSULTATION">Consulta</option>
+                                <option value="FOLLOW_UP">Seguimiento</option>
+                                <option value="EMERGENCY">Emergencia</option>
+                                <option value="SURGERY">Cirugía</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Síntomas</label>
+                            <textarea name="symptoms" class="form-control" rows="3" 
+                                      placeholder="Describe los síntomas..."></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-calendar-check me-2"></i>Confirmar Cita
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

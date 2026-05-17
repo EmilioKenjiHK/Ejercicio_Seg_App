@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Validación SSN - New Stafford Hospital</title>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <style>
+        .vulnerability-card {
+            border-left: 5px solid #dc3545;
+            background-color: #f8d7da;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .safe-card {
+            border-left: 5px solid #28a745;
+            background-color: #d4edda;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .payload-examples {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .danger-zone {
+            background-color: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .regex-display {
+            font-family: 'Courier New', monospace;
+            background-color: #2d2d2d;
+            color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">🔍 Validación de Número de Seguridad Social</h1>
+                
+
+                
+
+                
+                <!-- Formulario de validación -->
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">🧪 Probar Validación de SSN</h5>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/validation/ssn/check}" method="post">
+                            <div class="mb-3">
+                                <label for="ssn" class="form-label">Número de Seguridad Social (SSN)</label>
+                                <input type="text" class="form-control" id="ssn" name="ssn" 
+                                       placeholder="Ej: 123-45-6789" required>
+                                <div class="form-text">
+                                    Formato esperado: XXX-XX-XXXX
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Tipo de Validación</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="validationType" 
+                                           id="standard" value="standard" checked>
+                                    <label class="form-check-label" for="standard">
+                                        Validación estándar
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="validationType" 
+                                           id="safe" value="safe">
+                                    <label class="form-check-label" for="safe">
+                                        Validación estricta
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Validar SSN
+                            </button>
+                            <a th:href="@{/validation/settings}" class="btn btn-outline-secondary ms-2">
+                                <i class="bi bi-gear"></i> Configuración
+                            </a>
+                        </form>
+                    </div>
+                </div>
+                
+
+                
+                <!-- Información adicional -->
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">🎓 Información Adicional</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>Formato de SSN</h6>
+                        <p>El Número de Seguridad Social (SSN) sigue el formato estándar XXX-XX-XXXX.</p>
+                        
+                        <h6 class="mt-3">Validación de entrada</h6>
+                        <p>El sistema ofrece dos métodos de validación:</p>
+                        <ul>
+                            <li><strong>Anidación de cuantificadores:</strong> <code>(\d+){1,20}</code></li>
+                            <li><strong>Backtracking exponencial:</strong> Cuando no coincide, prueba todas las combinaciones</li>
+                            <li><strong>Complejidad O(3^n):</strong> Donde n es la longitud de la entrada</li>
+                        </ul>
+                        
+                        <h6 class="mt-3">Mitigaciones:</h6>
+                        <ul>
+                            <li>Usar regex determinísticos (sin backtracking)</li>
+                            <li>Limitar longitud de entrada</li>
+                            <li>Implementar timeouts en validación</li>
+                            <li>Usar librerías de validación seguras</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Navegación -->
+                <div class="mt-4">
+                    <a th:href="@{/}" class="btn btn-outline-secondary">
+                        <i class="bi bi-house"></i> Inicio
+                    </a>
+                    <a th:href="@{/validation/info}" class="btn btn-outline-info ms-2">
+                        <i class="bi bi-info-circle"></i> Más Información
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>
